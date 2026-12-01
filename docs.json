@@ -25,6 +25,196 @@
         "dark": "/media/arc-prize-logo_dark.png",
         "href": "https://arcprize.org"
     },
+    "redirects": [
+        {
+            "source": "/actions",
+            "destination": "/theory/action-space"
+        },
+        {
+            "source": "/add_game",
+            "destination": "/tools/ARC-AGI-Toolkit/add_game"
+        },
+        {
+            "source": "/agents-quickstart",
+            "destination": "/tools/ARC-AGI-3-Agents/agents-quickstart"
+        },
+        {
+            "source": "/api-keys",
+            "destination": "/tools/api-keys"
+        },
+        {
+            "source": "/arc-agi-3",
+            "destination": "/get-started/arc-agi-3-overview"
+        },
+        {
+            "source": "/arc-prize-2026",
+            "destination": "/tools/ARC-AGI-3-Kaggle-Starter/arc-prize-2026"
+        },
+        {
+            "source": "/arc3v1.yaml",
+            "destination": "/REST-API/arc3v1.yaml"
+        },
+        {
+            "source": "/available-games",
+            "destination": "/tools/ARC-AGI-Toolkit/list-games"
+        },
+        {
+            "source": "/benchmarking-agent",
+            "destination": "/tools/ARC-AGI-3-Benchmarking/benchmarking-agent"
+        },
+        {
+            "source": "/changelog",
+            "destination": "/community/changelog"
+        },
+        {
+            "source": "/contributing",
+            "destination": "/community/contributing"
+        },
+        {
+            "source": "/create-agent",
+            "destination": "/tools/ARC-AGI-3-Agents/create-agent"
+        },
+        {
+            "source": "/edit_games",
+            "destination": "/tools/ARC-AGI-Toolkit/edit_games"
+        },
+        {
+            "source": "/faqs",
+            "destination": "/tools/ARC-AGI-Toolkit/overview"
+        },
+        {
+            "source": "/feature-requests",
+            "destination": "/community/feature-requests"
+        },
+        {
+            "source": "/full-play-test",
+            "destination": "/REST-API/full-play-test"
+        },
+        {
+            "source": "/game-schema",
+            "destination": "/theory/observations"
+        },
+        {
+            "source": "/games",
+            "destination": "/theory/intro-to-games"
+        },
+        {
+            "source": "/index",
+            "destination": "/get-started/arc-agi-3-overview"
+        },
+        {
+            "source": "/llm_agents",
+            "destination": "/tools/ARC-AGI-3-Agents/llm_agents"
+        },
+        {
+            "source": "/local-vs-online",
+            "destination": "/tools/ARC-AGI-Toolkit/local-vs-online"
+        },
+        {
+            "source": "/methodology",
+            "destination": "/theory/scoring"
+        },
+        {
+            "source": "/partner_templates/agentops",
+            "destination": "/tools/ARC-AGI-3-Agents/partner_templates/agentops"
+        },
+        {
+            "source": "/partner_templates/anthropic",
+            "destination": "/tools/ARC-AGI-3-Agents/partner_templates/anthropic"
+        },
+        {
+            "source": "/partner_templates/gpt-oss-kaggle",
+            "destination": "/tools/ARC-AGI-3-Agents/partner_templates/gpt-oss-kaggle"
+        },
+        {
+            "source": "/partner_templates/huggingface",
+            "destination": "/tools/ARC-AGI-3-Agents/partner_templates/huggingface"
+        },
+        {
+            "source": "/partner_templates/langchain",
+            "destination": "/tools/ARC-AGI-3-Agents/partner_templates/langchain"
+        },
+        {
+            "source": "/rate_limits",
+            "destination": "/REST-API/rate_limits"
+        },
+        {
+            "source": "/recordings",
+            "destination": "/tools/recordings"
+        },
+        {
+            "source": "/rest_overview",
+            "destination": "/REST-API/rest_overview"
+        },
+        {
+            "source": "/scorecards",
+            "destination": "/tools/ARC-AGI-Toolkit/scorecards"
+        },
+        {
+            "source": "/swarms",
+            "destination": "/tools/ARC-AGI-3-Agents/swarms"
+        },
+        {
+            "source": "/toolkit/arc_agi",
+            "destination": "/tools/ARC-AGI-Toolkit/arc_agi"
+        },
+        {
+            "source": "/toolkit/close-scorecard",
+            "destination": "/tools/ARC-AGI-Toolkit/close-scorecard"
+        },
+        {
+            "source": "/toolkit/competition_mode",
+            "destination": "/tools/ARC-AGI-Toolkit/competition_mode"
+        },
+        {
+            "source": "/toolkit/create-scorecard",
+            "destination": "/tools/ARC-AGI-Toolkit/create-scorecard"
+        },
+        {
+            "source": "/toolkit/environment_wrapper",
+            "destination": "/tools/ARC-AGI-Toolkit/environment_wrapper"
+        },
+        {
+            "source": "/toolkit/get-scorecard",
+            "destination": "/tools/ARC-AGI-Toolkit/get-scorecard"
+        },
+        {
+            "source": "/toolkit/list-actions",
+            "destination": "/tools/ARC-AGI-Toolkit/list-actions"
+        },
+        {
+            "source": "/toolkit/list-games",
+            "destination": "/tools/ARC-AGI-Toolkit/list-games"
+        },
+        {
+            "source": "/toolkit/listen_and_serve",
+            "destination": "/tools/ARC-AGI-Toolkit/listen_and_serve"
+        },
+        {
+            "source": "/toolkit/minimal",
+            "destination": "/tools/ARC-AGI-Toolkit/minimal"
+        },
+        {
+            "source": "/toolkit/overview",
+            "destination": "/tools/ARC-AGI-Toolkit/overview"
+        },
+        {
+            "source": "/toolkit/render-games",
+            "destination": "/tools/ARC-AGI-Toolkit/render-games"
+        },
+        {
+            "source": "/toolkit/repl",
+            "destination": "/tools/ARC-AGI-Toolkit/overview"
+        },
+        {
+            "source": "/toolkit/submit-action",
+            "destination": "/tools/ARC-AGI-Toolkit/submit-action"
+        },
+        {
+            "source": "/vocabulary",
+            "destination": "/tools/repositories"
+        }
+    ],
     "navigation": {
         "tabs": [
             {
