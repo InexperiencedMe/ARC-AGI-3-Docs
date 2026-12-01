@@ -11,6 +11,8 @@ First, head over to the [ARC-AGI-3-Agents](https://github.com/arcprize/ARC-AGI-3
 
 ```bash
 git clone https://github.com/arcprize/ARC-AGI-3-Agents.git
+cd ARC-AGI-3-Agents
+uv sync
 ```
 
 Make sure you have your `ARC_API_KEY` populated in your environment variables. You can obtain this key by signing up for an account on the [ARC-AGI-3 website](https://arcprize.org/platform).
@@ -26,9 +28,11 @@ Now, modify `agents/my_awesome_agent.py` and rename the class to `MyAwesomeAgent
 ```python
 # agents/my_awesome_agent.py
 
-from .agent import Agent # Make sure to change from `..` imports
-from .structs import FrameData, GameAction, GameState # Make sure to change from `..` imports
 import random
+
+from arcengine import FrameData, GameAction, GameState
+
+from .agent import Agent
 
 # Rename the class
 class MyAwesomeAgent(Agent):
@@ -44,8 +48,8 @@ class MyAwesomeAgent(Agent):
             # Start or restart the game
             action = GameAction.RESET
         else:
-            # Choose a random action (except RESET)
-            action = random.choice([a for a in GameAction if a is not GameAction.RESET])
+            # Choose one of this game's numbered actions
+            action = GameAction.from_id(random.choice(latest_frame.available_actions))
 
         # Add reasoning for simple actions
         if action.is_simple():
@@ -63,19 +67,18 @@ class MyAwesomeAgent(Agent):
 
 ## Step 2: Register Your Agent
 
-To make your agent available to run, add an import statement to `agents/__init__.py` and add it to the `AVAILABLE_AGENTS` dictionary:
+To make your agent available to run, add this import to `agents/__init__.py` with the other agent imports,
+**before** the `AVAILABLE_AGENTS` dictionary is created. The registry discovers direct subclasses of `Agent`
+that have already been imported.
 
 ```python
 # agents/__init__.py
 # ... existing imports ...
 from .my_awesome_agent import MyAwesomeAgent
-
-__all__ = [
-    # ... existing agents ...
-    "MyAwesomeAgent",
-    "AVAILABLE_AGENTS",
-]
 ```
+
+Add `"MyAwesomeAgent"` to the existing `__all__` list as well. If you subclass another agent instead of `Agent`
+directly, explicitly register it with `AVAILABLE_AGENTS["myawesomeagent"] = MyAwesomeAgent` after the dictionary is created.
 
 ## Step 3: Run Your Agent
 
@@ -93,7 +96,8 @@ You can also run it against all available games:
 uv run main.py --agent=myawesomeagent
 ```
 
-The [replay](/tools/recordings) of your agent is available at the end of the run. Make sure to watch your agent at play.
+The framework saves a local [recording](/tools/recordings) of your agent's play. To get an online scorecard and replay,
+run with `OPERATION_MODE=online` and your `ARC_API_KEY` set.
 
 ---
 
@@ -113,7 +117,7 @@ For example, if your agent is in `agents/my_agents/my_file.py`, the imports shou
 
 # Correct: Go up one level to the 'agents' package root
 from ..agent import Agent
-from ..structs import FrameData
+from arcengine import FrameData
 
 # Incorrect: Assumes the file is in the 'agents' root
 # from .agent import Agent
@@ -125,3 +129,4 @@ If you see `ValueError: Agent '<your-agent>' not found`, double-check the follow
 1.  Your agent class is correctly located in the `agents` directory (or a subdirectory).
 2.  The class name is correctly spelled and matches the name you provided to the `--agent` flag (in lower case).
 3.  You have saved your changes to your agent file.
+4.  You imported the class before the registry is created, or added it explicitly to `AVAILABLE_AGENTS`.

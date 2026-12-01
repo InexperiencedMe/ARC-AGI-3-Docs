@@ -14,13 +14,20 @@ The Toolkit enables:
 
 ## Quickstart
 
+### Prerequisites
+
+- Python 3.12 or later.
+- Internet access on the first run to discover and download a public game. Subsequent local runs can use the downloaded files.
+
 ### 1. Install the Toolkit
 
+In your Python environment, run:
+
 ```bash
-uv add arc-agi
-# or
-pip install arc-agi
+python -m pip install arc-agi
 ```
+
+If you use uv in an existing project, run `uv add arc-agi` instead and use `uv run python play.py` below.
 
 ### 2. Set your API key (optional)
 
@@ -28,26 +35,52 @@ pip install arc-agi
 export ARC_API_KEY="your-api-key-here"
 ```
 
-If no key is provided, an anonymous key will be used. See [API Keys](/tools/api-keys) for more details.
+If no key is provided, the Toolkit requests an anonymous key when needed. Registered keys provide access to additional public games.
+See [API Keys](/tools/api-keys) for details.
 
 ### 3. Play a game
 
+Save this as `play.py`:
+
 ```python
+import random
+
 import arc_agi
-from arcengine import GameAction
+from arcengine import GameState
 
 arc = arc_agi.Arcade()
 env = arc.make("ls20", render_mode="terminal")
+if env is None:
+    raise RuntimeError("Could not create the game; check connectivity and available games")
 
-# See available actions
-print(env.action_space)
+for _ in range(10):
+    action = random.choice(env.action_space)
+    data = {"x": 32, "y": 32} if action.is_complex() else {}
+    observation = env.step(action, data=data)
+    if observation is None:
+        raise RuntimeError("The game did not return an observation")
+    if observation.state == GameState.WIN:
+        break
+    if observation.state == GameState.GAME_OVER:
+        env.reset()
 
-# Take an action
-obs = env.step(GameAction.ACTION1)
-
-# Check your scorecard
-print(arc.get_scorecard())
+scorecard = arc.close_scorecard()
+if scorecard is not None:
+    print(scorecard.model_dump_json(indent=2))
 ```
+
+Run it:
+
+```bash
+python play.py
+```
+
+You should see the game render in your terminal, followed by a scorecard. Random actions may complete no levels and score zero;
+this example checks the interaction loop, rather than demonstrating a solver.
+
+The default `NORMAL` mode can download public games and run them locally. For online scorecards and replays,
+select `OperationMode.ONLINE`; for runs using only files already on disk, select `OperationMode.OFFLINE`.
+See [Local vs Online](/tools/ARC-AGI-Toolkit/local-vs-online).
 
 ## Next Steps
 

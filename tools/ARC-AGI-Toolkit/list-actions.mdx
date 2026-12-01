@@ -38,9 +38,11 @@ for action in actions:
 
 Complex actions (like `ACTION6`) require additional data such as x,y coordinates when called.
 
-## Actions Update Each Step
+## Reading the Latest Action Space
 
-The available actions can change as you play. After each step, check `action_space` for the current set of valid actions:
+The `action_space` property reads the list in the most recent observation. In benchmark games, this is the game's
+configured set of numbered actions. It does not identify which actions will make progress in the current position:
+a movement action can still be listed when a wall blocks it. `RESET` is handled separately.
 
 ```python
 from arcengine import GameAction
@@ -51,7 +53,7 @@ print(f"Initial actions: {[a.name for a in env.action_space]}")
 # Take an action
 obs = env.step(GameAction.ACTION1)
 
-# Actions may have changed
+# Read the configured actions from the latest observation
 print(f"Current actions: {[a.name for a in env.action_space]}")
 ```
 

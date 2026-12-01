@@ -16,7 +16,7 @@ so an agent might encounter a game controlled by directions, mouse clicks, or a 
 
 | Action | Meaning |
 |---|---|
-| `RESET`   | Resets the game (during competition) or the level (during development). |
+| `RESET`   | Initializes play or resets the current level; full game resets are restricted in competition mode. |
 | `ACTION1` | Directional action associated with up. |
 | `ACTION2` | Directional action associated with down. |
 | `ACTION3` | Directional action associated with left. |
@@ -58,9 +58,10 @@ After `GAME_OVER` game state, play can only resume through a reset action.
 
 The scope of a reset depends on the setting:
 
-- **During development:** A reset can restart the current level.
-- **During competition:** A reset restarts the entire game from level 1.
+- **During development:** A reset normally restarts the current level. With the default engine behavior, resetting again before taking a numbered action restarts the full game. Setting `ONLY_RESET_LEVELS=true` restricts resets to the current level while the game is unfinished.
+- **During competition:** Full game resets are restricted. A reset retries the current level and preserves progress through earlier levels.
 
 <Info>
-In competition, reaching a later level does not allow the agent to retry that level in isolation. After a reset, it must start from the very beginning.
+Retrying a level does not erase the actions already spent on it. Level resets count toward the action total used for scoring.
+See [Competition Mode](/tools/ARC-AGI-Toolkit/competition_mode) for the other evaluation restrictions.
 </Info>

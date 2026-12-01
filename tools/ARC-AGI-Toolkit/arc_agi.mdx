@@ -8,7 +8,8 @@ The `Arcade` class is the main entry point for interacting with ARC-AGI-3 enviro
 
 ## Constructor Parameters
 
-The `Arcade` constructor accepts the following parameters. All parameters can be overridden by environment variables, with constructor arguments taking precedence.
+The `Arcade` constructor accepts the following parameters. Explicit non-default arguments normally take precedence over
+environment variables. `OPERATION_MODE=COMPETITION` takes precedence over the constructor's mode so competition restrictions stay in effect.
 
 ```python
 from arc_agi import Arcade, OperationMode
@@ -19,7 +20,7 @@ arc = Arcade(
     arc_api_key="your-api-key",
     environments_dir="./my_games",
     recordings_dir="./my_recordings",
-    arc_base_url="https://three.arcprize.org",
+    arc_base_url="https://arcprize.org",
     logger=logging.getLogger("my_agent")
 )
 ```
@@ -98,7 +99,7 @@ Environment variable: `RECORDINGS_DIR`
 
 ### `arc_base_url`
 
-Base URL for the ARC API. Default: `"https://three.arcprize.org"`.
+Base URL for the ARC API. Default: `"https://arcprize.org"`.
 
 ```python
 arc = Arcade(arc_base_url="https://example.com")

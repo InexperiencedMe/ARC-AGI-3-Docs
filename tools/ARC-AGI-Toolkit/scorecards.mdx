@@ -43,12 +43,22 @@ scorecard_id = arc.create_scorecard(
 
 For more information, see [Create Scorecard](/tools/ARC-AGI-Toolkit/create-scorecard).
 
+## Coverage and Comparisons
+
+In the default `NORMAL` mode and in `OFFLINE` mode, local scorecards aggregate the games you played.
+In [competition mode](./competition_mode), the scorecard includes all available evaluation games, including unplayed games with zero scores.
+A scorecard for a selected set of games should not be reported as a full-dataset benchmark result.
+
+When sharing results, include the dataset, games and versions, coverage, model configuration, and harness.
+For LLM evaluations, distinguish the [Standard and Provider Adapter harnesses](/tools/ARC-AGI-3-Benchmarking/benchmarking-agent#standard-and-provider-adapter-harnesses).
+
 ## Sharing
 
 Scorecards are not public, however you can share [replays](/tools/recordings) from scorecards created via the API with others. Local scorecards cannot be shared.
 
 ### Notes
 
-- Scorecards auto close after 15 minutes
-- Agent scorecards are automatically added to the leaderboard in batch every ~15 minutes
-- Stopping the program prematurely with Ctrl‑C mid‑run will not allow you to see the scorecard results
+- Close scorecards explicitly when your run ends. The Toolkit's scorecard manager defaults to a 15-minute inactivity timeout;
+  server settings can override the timeout.
+- An online scorecard is a record of a run. Publication on a leaderboard is a separate process with its own eligibility requirements.
+- If you interrupt a run, close its scorecard in your cleanup code where possible. Saved local recordings can help you inspect incomplete runs.

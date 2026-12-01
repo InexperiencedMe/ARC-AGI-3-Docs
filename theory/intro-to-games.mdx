@@ -1,6 +1,7 @@
 ---
 title: "Introduction to Games"
 sidebarTitle: "Intro to Games"
+description: "Learn about ARC-AGI-3 datasets, game versions, levels, and the interaction loop."
 icon: "gamepad-2"
 mode: "wide"
 ---
@@ -11,7 +12,7 @@ ARC-AGI-3 consists of **135 turn-based games** split across three datasets.
 |---|---|---|
 | **Public**         | 25 | Freely accessible games for demonstration, local development, prototyping and testing. You can [try them yourself](https://arcprize.org/tasks?v=3) to see the benchmark in action.
 | **Semi-Private**   | 55 | Held-out games used to evaluate models behind external APIs subject to a small risk of data leakage.
-| **Fully Private**  | 55 | Tightly guarded test set reserved exclusively for final competition scoring under strict rules.
+| **Fully Private**  | 55 | Tightly guarded test set used for the ARC Prize competition under strict rules.
 
 <Info>Public games are deliberately simpler and do not cover the full range of mechanics found in the private sets to reduce the risk of targeted training.</Info>
 
@@ -19,11 +20,20 @@ ARC-AGI-3 consists of **135 turn-based games** split across three datasets.
 ### Games vs Levels
 Each game consists of multiple levels, which introduces additional spatial and temporal complexity:
 
-- **Games** are completely independent microworlds. The visual objects, the use of colors, mechanics, and goals of one game share nothing with the next.
+- **Games** are distinct microworlds with their own visual objects, use of colors, mechanics, and goals.
 - **Levels** are stages within a single game. They share underlying rules, but introduce progressively harder mechanics, obstacles and layouts.
 
 Solving a game requires an agent to master and remember the rules established in earlier levels and apply them in increasingly challenging situations.
-Levels also introduce a significant challenge during competition, when failing any level means starting over from level 1.
+In competition mode, a reset retries the current level while preserving progress through earlier levels.
+Actions spent exploring and retrying still contribute to the level's action count. See [Reset Action](/theory/action-space#reset-action).
+
+### Game IDs and Versions
+
+A full game ID has the form `<game_name>-<version>`, such as `ls20-9607627b`.
+The game name remains stable, while the version suffix can change when a game is updated.
+The Toolkit also accepts a short name such as `ls20`; use the full ID when you need to identify the exact version in an evaluation.
+
+Use [List Games](/tools/ARC-AGI-Toolkit/list-games) to discover the versions available to you.
 
 ---
 

@@ -5,7 +5,7 @@ description: "How to close and finalize a scorecard using the ARC-AGI Toolkit"
 
 ## Overview
 
-When you're done with a scorecard, close it to finalize the results. This is important for proper tracking and leaderboard submission.
+When you're done with a scorecard, close it to finalize the results. Closing a scorecard does not itself submit a result to a leaderboard.
 
 ## Closing the Default Scorecard
 
@@ -40,9 +40,9 @@ final_scorecard = arc.close_scorecard(scorecard_id="your-scorecard-id")
 
 ## Why Close Scorecards?
 
-- Scorecards auto-close after 15 minutes of inactivity
+- The Toolkit's scorecard manager defaults to a 15-minute inactivity timeout; server settings can override it
 - Closing ensures your results are finalized
-- Stopping your program with Ctrl-C without closing may prevent you from seeing results
+- Closing explicitly avoids relying on timeout cleanup after your program stops
 
 ## Next Steps
 

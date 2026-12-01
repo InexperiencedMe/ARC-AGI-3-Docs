@@ -11,6 +11,18 @@ Currently in beta, the benchmarking harness provides a repeatable way to measure
 
 This developer harness runs model configurations against one or more ARC-AGI-3 environments, records each run, and produces an online scorecard.
 
+## Standard and Provider Adapter Harnesses
+
+The model configuration selects how context is carried between actions:
+
+- **Standard:** Uses provider-neutral text history and visible notes (`manual_rolling`).
+- **Provider Adapter:** Uses provider-native conversation and reasoning state (`continuous_conversation`),
+  with native compaction where available or a domain-neutral summary otherwise.
+
+Report these harnesses separately, along with the model configuration, dataset, coverage, and game versions.
+See the [harness comparison](https://github.com/arcprize/arc-agi-3-benchmarking#standard-and-provider-adapter-harnesses)
+for current implementation details and configuration examples.
+
 ## When to use it
 
 - Compare model versions or prompt strategies on the same game set.
@@ -53,13 +65,15 @@ cp .env.example .env
 
 Set the ARC API key and your provider keys. You can put them in a `.env` file (see [`.env.example`](https://github.com/arcprize/arc-agi-3-benchmarking/blob/main/.env.example)) or export them in your shell.
 
-The checked-in model configurations currently use these providers:
+Common provider key setup guides include:
 
 - [OpenAI](https://developers.openai.com/api/docs/quickstart)
 - [Anthropic](https://platform.claude.com/docs/en/manage-claude/authentication)
 - [Google Gemini](https://console.cloud.google.com/apis/credentials)
 - [xAI](https://docs.x.ai/developers/quickstart)
 - [OpenRouter](https://openrouter.ai/api-keys)
+
+Other providers are also supported. Check the chosen configuration and the repository's [authentication instructions](https://github.com/arcprize/arc-agi-3-benchmarking#running-the-official-benchmarking-agent) for its required credentials.
 
 Set `ARC_API_KEY` and the provider key required by your chosen model configuration in `.env`. For example:
 

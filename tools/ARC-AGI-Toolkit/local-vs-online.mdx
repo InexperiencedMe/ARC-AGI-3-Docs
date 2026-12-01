@@ -19,6 +19,9 @@ Choose how you want to run ARC-AGI-3 games.
 
 Run games locally using the ARC-AGI engine. This is the recommended approach for development and testing.
 
+On a first run, use the default `NORMAL` mode to discover and download a game. Once its files are on disk,
+use `OFFLINE` to run without contacting the API:
+
 ```python
 from arc_agi import Arcade, OperationMode
 
@@ -48,7 +51,9 @@ env = arc.make("ls20", render_mode="terminal")
 |------------|-------------|
 | View [scorecards](/tools/ARC-AGI-Toolkit/scorecards) online | Anonymous access includes fewer games |
 | Shareable [replays](/tools/recordings) | Capped at [600 requests per minute](/REST-API/rate_limits) |
-| Results appear on leaderboard | |
+
+An online scorecard does not automatically establish leaderboard eligibility. See [Competition Mode](./competition_mode)
+for its evaluation restrictions and the relevant leaderboard's submission requirements.
 
 If `ARC_API_KEY` is unset, the Toolkit fetches an anonymous key automatically. [Register for an API key](/tools/api-keys) to access additional games.
 

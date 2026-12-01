@@ -10,19 +10,18 @@ icon: "dices"
 - Default Model: gpt-4o-mini
 - Usage: `--agent=llm`
 
-### [Fast LLM Agent](https://github.com/arcprize/ARC-AGI-3-Agents/blob/e61e1238eac285901423afc3921fe4b1a51c6701/agents/templates/llm_agents.py#L472)
-- Skips the observation step entirely (DO_OBSERVATION=False), making decisions faster but potentially
-  less informed - trades accuracy for speed.
+### [Fast LLM Agent](https://github.com/arcprize/ARC-AGI-3-Agents/blob/4743e7d0aaae0ded0d98a89a7e282e63564cd58b/agents/templates/llm_agents.py#L472)
+- Skips the separate observation-generation model call (`DO_OBSERVATION=False`). It still receives the game frame when choosing an action.
 - Default Model: gpt-4o-mini
 - Usage: `--agent=fastllm` 
 
-### [ReasoningLLM](https://github.com/arcprize/ARC-AGI-3-Agents/blob/e61e1238eac285901423afc3921fe4b1a51c6701/agents/templates/llm_agents.py#L403)
-- Uses OpenAI's o4-mini model and captures detailed reasoning metadata including reasoning tokens and thought process in the action.reasoning field.
+### [ReasoningLLM](https://github.com/arcprize/ARC-AGI-3-Agents/blob/4743e7d0aaae0ded0d98a89a7e282e63564cd58b/agents/templates/llm_agents.py#L403)
+- Uses o4-mini and attaches model response and token metadata to `action.reasoning`. Treat these fields as template-specific logging, rather than a guarantee that private model reasoning or accurate reasoning-token totals are available.
 - Default Model: o4-mini
 - Usage: `--agent=reasoningllm` 
 
-### [GuidedLLM](https://github.com/arcprize/ARC-AGI-3-Agents/blob/e61e1238eac285901423afc3921fe4b1a51c6701/agents/templates/llm_agents.py#L496)
-- Uses the most advanced o3 model with high reasoning effort and includes explicit game-specific rules/strategy in the prompt. This template is for education purposes only, it won't generalize to other games.
+### [GuidedLLM](https://github.com/arcprize/ARC-AGI-3-Agents/blob/4743e7d0aaae0ded0d98a89a7e282e63564cd58b/agents/templates/llm_agents.py#L496)
+- Uses o3 with high reasoning effort and includes explicit game-specific rules/strategy in the prompt. This template is for education purposes only, it won't generalize to other games.
 - Default Model: o3
 - Usage: `--agent=guidedllm` 
 
@@ -44,32 +43,44 @@ If you are comparing prompts, model versions, or agent architectures, use the be
 
 ## Handling Malformed Outputs
 
-LLM agents are expected to return **exactly one** of the valid action names (`RESET`, `ACTION1` – `ACTION6`).
+The templates use model function or tool calls to choose actions. If you build a custom text- or JSON-based agent,
+validate the model's response before submitting it to the environment. Numbered actions range from `ACTION1` through
+`ACTION7`, but only the IDs in the observation's `available_actions` are supported by that game. `RESET` is handled separately.
 
-In the reference implementation we simply call `.strip()` on the model response and forward the resulting string.  In practice a model might return an empty string, additional commentary, or a token that is **not** a valid action.  When that happens the agent will raise a `ValueError` and the current game will terminate.
+For example, you can ask your model to return one JSON object:
 
-To make your agent more robust you can:
+```json
+{"action": "ACTION6", "x": 32, "y": 32}
+```
 
-1. **Post-process the model output** – e.g. extract the first word that looks like an action using a regular expression.
-2. **Fallback to a safe action** – if parsing fails, choose a random valid action or repeat the previous one.
-3. **Log the bad response in the `reasoning` field** – this makes debugging much easier when you review the replay in the UI.
+The helper below accepts this format and raises `ValueError` for malformed JSON, unsupported actions, or invalid click coordinates.
+Your agent can catch that error and request a corrected response before sending an action to the environment.
 
 ```python
-import re
-import random
-from agents.structs import GameAction
+import json
 
-def safe_parse(model_response: str) -> GameAction:
-    """Return a valid action or raise."""
-    # take the FIRST all-caps token that matches a known action
-    match = re.search(r"(RESET|ACTION[1-6])", model_response)
-    if match:
-        action_name = match.group(0).strip()
-        try:
-            return GameAction.from_name(action_name)
-        except ValueError:
-            pass
-    # fallback – here we pick a random non-RESET action
-    valid_actions = [a for a in GameAction if a is not GameAction.RESET]
-    return random.choice(valid_actions)
+from arcengine import GameAction
+
+
+def parse_action(model_response: str, available_actions: list[int]) -> GameAction:
+    """Validate a custom agent's JSON response before acting."""
+    payload = json.loads(model_response)
+    if not isinstance(payload, dict) or not isinstance(payload.get("action"), str):
+        raise ValueError("Expected an object with an action name")
+
+    action = GameAction.from_name(payload["action"])
+    if action is not GameAction.RESET and action.value not in available_actions:
+        raise ValueError("Action is not available in this game")
+
+    if action.is_complex():
+        coordinates = {key: payload.get(key) for key in ("x", "y")}
+        if any(type(value) is not int or not 0 <= value <= 63 for value in coordinates.values()):
+            raise ValueError("ACTION6 requires integer x and y coordinates from 0 to 63")
+        action.set_data(coordinates)
+
+    return action
 ```
+
+Use a bounded retry policy for invalid model responses. If you implement a fallback action, select it from the game's
+available actions and supply coordinates for `ACTION6`. A reset is appropriate after `GAME_OVER`; arbitrary retries
+or fallback game actions can affect the score and should be included in your evaluation description.

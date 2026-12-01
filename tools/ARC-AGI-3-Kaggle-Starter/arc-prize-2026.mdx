@@ -9,6 +9,12 @@ The [ARC-AGI-3 Kaggle Starter](https://github.com/arcprize/ARC-AGI-3-Kaggle-Star
 
 Repository: [github.com/arcprize/ARC-AGI-3-Kaggle-Starter](https://github.com/arcprize/ARC-AGI-3-Kaggle-Starter)
 
+<Note>
+Submissions for ARC Prize 2026 closed on November 2, 2026. This guide documents that competition's workflow;
+the local development steps remain useful for experimenting with public games. See the
+[competition page](https://arcprize.org/competitions/2026) for its dates and status.
+</Note>
+
 ## Prerequisites
 
 - **Python 3.12** (the competition's `arc-agi` package requires it)
@@ -116,7 +122,7 @@ RTX 6000 is reserved for ARC-AGI-3 notebooks. Don't use it for early iteration. 
 ## Why this setup instead of editing in the Kaggle notebook?
 
 1. **Iteration speed.** Editing in your IDE then running `make play-local` gives you a real-game-engine feedback loop in seconds. Kaggle's editor loop is *minutes* per change.
-2. **No environment surprises.** The local `arc-agi` PyPI package hosts the same game engine the Kaggle gateway runs. If it works locally, it works on Kaggle.
+2. **Local feedback.** Local runs exercise the Toolkit and game engine before a Kaggle run. Kaggle can use different package versions, game sets, resource limits, and competition restrictions, so local success does not guarantee a successful competition rerun. Validate in Kaggle when submissions are open.
 3. **Your code stays in git.** Notebooks are awful for diffs and code review. Your real work lives in `agent/my_agent.py`; the notebook is an auto-generated deployment artifact.
 
 ## Project layout

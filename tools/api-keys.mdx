@@ -6,19 +6,15 @@ icon: "key"
 
 ## Why Get an API Key?
 
-Registering for an API key allows you to track your progress across games and sessions.
+Registering for an API key allows you to track your progress across games and sessions and access additional public games.
 
 ## How to Get Your API Key
 
 1. Go to [arcprize.org/platform](https://arcprize.org/platform)
 
-2. Register by logging in with either **Google** or **GitHub**
+2. Sign in or create an account.
 
-3. Click on your **user profile** in the top right corner
-
-4. In your user profile, find the **API Keys** section
-
-5. Create a new key and copy its value
+3. Open your account's **API Keys** settings, create a key, and copy its value.
 
 Once you have your key, assign it to `ARC_API_KEY` in your environment or `.env` file. Registered keys provide access to the full set of public games available on the platform.
 
@@ -33,7 +29,7 @@ export ARC_API_KEY="your-api-key-here"
 Or add it to a `.env` file in your project:
 
 ```bash
-echo 'ARC_API_KEY=your-api-key-here' > .env
+echo 'ARC_API_KEY=your-api-key-here' >> .env
 ```
 
 The toolkit will automatically load your key from the environment when you create an `Arcade` instance:
